@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>داش بورد اللايف</title>
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1>داش بورد اللايف</h1>
+    <span id="stamp" class="muted">لسه ما اتحدثتش</span>
+  </div>
+  <div class="tools">
+    <label class="fld">كل
+      <select id="refreshSec">
+        <option value="0">بدون تحديث تلقائي</option>
+        <option value="30">30 ثانية</option>
+        <option value="60">دقيقة</option>
+        <option value="120">دقيقتين</option>
+        <option value="300">5 دقايق</option>
+      </select>
+    </label>
+    <label class="fld">حد البريك
+      <select id="breakLimit">
+        <option value="15">15 دقيقة</option><option value="30">30 دقيقة</option><option value="45">45 دقيقة</option>
+        <option value="60">60 دقيقة</option><option value="90">90 دقيقة</option><option value="120">120 دقيقة</option>
+      </select>
+    </label>
+    <label class="fld">رقم المدينة
+      <input id="cityId" type="number" min="1" value="1">
+    </label>
+    <button id="refresh" class="primary">تحديث الآن</button>
+    <button id="openLive" class="ghost">فتح اللايف</button>
+    <button id="exportCsv" class="ghost">تصدير CSV</button>
+    <button id="inspect" class="ghost">فحص الحقول</button>
+    <button id="connect" class="ghost">ربط مصدر البيانات</button>
+  </div>
+</header>
+
+<div id="banner" class="banner" hidden></div>
+
+<main>
+  <section class="hero" aria-label="ملخص الحالات">
+    <div class="total"><b id="kTotal">–</b><span>رايدر</span></div>
+    <div class="split">
+      <div class="bar" id="bar"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+  </section>
+
+  <div class="cols">
+    <section class="panel">
+      <h2>الزونات <span class="muted" id="zoneHint">اضغط على زون عشان تفلتر بيه</span></h2>
+      <div class="scroll">
+        <table id="zonesTbl">
+          <thead><tr>
+            <th>الزون</th><th>الإجمالي</th><th>شغال</th><th>بريك</th><th>متأخر</th><th>على وشك البدء</th><th>أخرى</th><th>نسبة الشغال</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <aside class="side">
+      <section class="panel">
+        <h2>تعدّوا حد البريك</h2>
+        <div class="big" id="kOver">–</div>
+        <p class="muted" id="overNote"></p>
+      </section>
+      <section class="panel">
+        <h2>الأوردرات</h2>
+        <ul class="kv" id="ordList"></ul>
+      </section>
+      <section class="panel">
+        <h2>نوع المركبة</h2>
+        <ul class="kv" id="vehList"></ul>
+      </section>
+      <section class="panel" id="spPanel">
+        <h2>نقاط البدء</h2>
+        <ul class="kv" id="spList"></ul>
+      </section>
+      <section class="panel">
+        <h2>الحالات زي ما جاية من Live</h2>
+        <ul class="kv" id="rawList"></ul>
+      </section>
+    </aside>
+  </div>
+
+  <section class="panel">
+    <h2>الرايدرز <span class="muted" id="rowsCount"></span></h2>
+    <div class="filters">
+      <input id="q" type="search" placeholder="ابحث بالاسم أو الـ ID">
+      <select id="fZone"></select>
+      <select id="fVeh">
+        <option value="">كل المركبات</option>
+        <option value="bike">🚲 عجل</option>
+        <option value="moto">🏍️ ماكينة</option>
+        <option value="tmart">T_Mart</option>
+        <option value="unknown">غير معروف</option>
+      </select>
+      <select id="fSp"></select>
+      <select id="fSt">
+        <option value="">كل الحالات</option>
+        <option value="working">شغال</option>
+        <option value="break">في بريك</option>
+        <option value="late">متأخر</option>
+        <option value="starting">على وشك البدء</option>
+        <option value="other">أخرى</option>
+      </select>
+      <select id="fOrd">
+        <option value="">كل الرايدرز (أوردرات)</option>
+        <option value="yes">معاه أوردرات</option>
+        <option value="no">من غير أوردرات</option>
+      </select>
+      <button id="resetF" class="ghost">مسح الفلاتر</button>
+    </div>
+    <div class="scroll tall">
+      <table id="ridersTbl">
+        <thead><tr>
+          <th data-k="id">ID</th><th data-k="name">الاسم</th><th data-k="zone">الزون</th><th data-k="sp">نقطة البدء</th>
+          <th data-k="veh">المركبة</th><th data-k="st">الحالة</th><th data-k="late">مدة التأخير</th><th data-k="start">بداية الشيفت</th>
+          <th data-k="end">نهايته</th><th data-k="dur">المدة</th><th data-k="brk">إجمالي البريك</th><th data-k="ord">الأوردرات</th><th data-k="wal">رصيد المحفظة</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<dialog id="dlg">
+  <div class="dh"><b>حقول أول رايدر من Live</b><span><button id="dlgCopy" class="ghost">نسخ</button> <button id="dlgClose" class="ghost">إغلاق</button></span></div>
+  <pre id="dlgPre"></pre>
+</dialog>
+<script src="dashboard.js"></script>
+</body>
+</html>

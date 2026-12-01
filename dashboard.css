@@ -1,0 +1,100 @@
+:root{
+  --bg:#14161a; --panel:#1b1e23; --line:#2a2e35; --text:#e8e6e2; --muted:#8d939c;
+  --brand:#ff6a00;
+  --working:#3fbf7f; --break:#f0b232; --late:#ee5a5a; --starting:#5aa7ff; --other:#7b828c;
+  font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5}
+.muted{color:var(--muted);font-weight:400;font-size:12px}
+button,select,input{font:inherit;color:var(--text);background:#101216;border:1px solid var(--line);border-radius:6px;padding:7px 10px}
+button{cursor:pointer}
+button.primary{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+button.ghost:hover,select:hover{border-color:#444a54}
+button:focus-visible,select:focus-visible,input:focus-visible,th:focus-visible,tr:focus-visible,.leg:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 22px;border-bottom:1px solid var(--line)}
+.brand h1{margin:0;font-size:20px;color:var(--brand)}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fld{display:flex;gap:6px;align-items:center;color:var(--muted);font-size:12px}
+.fld input{width:64px}
+
+.banner{margin:14px 22px 0;padding:10px 14px;border:1px solid var(--late);border-radius:8px;background:#2a1717;display:flex;gap:12px;align-items:center;justify-content:space-between}
+
+main{padding:18px 22px 40px;display:grid;gap:18px}
+
+/* الشريط الرئيسي: توزيع الحالات */
+.hero{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;padding:20px 22px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.total{display:flex;flex-direction:column;align-items:center;min-width:110px}
+.total b{font-size:56px;line-height:1;font-variant-numeric:tabular-nums}
+.total span{color:var(--muted)}
+.bar{display:flex;height:30px;border-radius:5px;overflow:hidden;background:#101216}
+.bar i{display:block;height:100%;min-width:2px;transition:flex-grow .4s}
+.legend{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
+.leg{all:unset;cursor:pointer;display:block;padding:8px 10px;border-radius:6px;border:1px solid transparent}
+.leg:hover{background:#22262c}
+.leg.on{border-color:var(--c);background:#22262c}
+.leg .n{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;display:flex;gap:6px;align-items:baseline}
+.leg .n small{font-size:12px;color:var(--muted);font-weight:400}
+.leg .l{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px}
+.leg .l::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
+
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+.side{display:grid;gap:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.panel h2{margin:0 0 10px;font-size:15px;display:flex;gap:10px;align-items:baseline}
+.big{font-size:40px;font-weight:700;color:var(--late);font-variant-numeric:tabular-nums;line-height:1.1}
+.kv{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.kv li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid var(--line)}
+.kv li:last-child{border-bottom:0}
+.kv b{font-variant-numeric:tabular-nums}
+.kv li.pick{cursor:pointer}
+.kv li.pick:hover span{color:var(--brand)}
+
+.scroll{overflow-x:auto}
+.scroll.tall{max-height:62vh;overflow:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;text-align:start;border-bottom:1px solid var(--line);white-space:nowrap}
+th{position:sticky;top:0;background:var(--panel);color:var(--muted);font-weight:600;font-size:12px}
+#ridersTbl th{cursor:pointer;user-select:none}
+#ridersTbl th.s-asc::after{content:" ▲";color:var(--brand)}
+#ridersTbl th.s-desc::after{content:" ▼";color:var(--brand)}
+tbody tr:hover{background:#20242a}
+#zonesTbl tbody tr{cursor:pointer}
+#zonesTbl tbody tr.sel{background:#2a2118;box-shadow:inset -3px 0 0 var(--brand)}
+td.num-late{color:var(--late)} td.num-break{color:var(--break)}
+.pct{display:flex;align-items:center;gap:8px}
+.pct i{display:block;height:6px;border-radius:3px;background:var(--working);min-width:2px}
+.pct span{min-width:42px}
+.badge{display:inline-block;padding:2px 9px;border-radius:12px;font-size:12px;border:1px solid var(--c);color:var(--c)}
+.over{color:var(--late);font-weight:700}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.filters input{min-width:220px}
+
+@media (max-width:1000px){
+  .cols{grid-template-columns:1fr}
+  .hero{grid-template-columns:1fr}
+  .legend{grid-template-columns:repeat(2,1fr)}
+}
+
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;width:min(760px,92vw);padding:14px 16px}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+dialog pre{margin:0;max-height:65vh;overflow:auto;direction:ltr;text-align:left;font:12px/1.6 Consolas,monospace;white-space:pre-wrap;word-break:break-all}
+
+/* تنبيه "متأخر": نبض أحمر في الكارت والبادج */
+@keyframes lateTint{0%,100%{background:transparent}50%{background:rgba(238,90,90,.18)}}
+@keyframes lateBlink{0%,100%{opacity:1}50%{opacity:.5}}
+@keyframes lateDot{0%{box-shadow:0 0 0 0 rgba(238,90,90,.75)}100%{box-shadow:0 0 0 9px rgba(238,90,90,0)}}
+@keyframes lateBadge{0%{box-shadow:0 0 0 0 rgba(238,90,90,.7);background:rgba(238,90,90,.22)}100%{box-shadow:0 0 0 8px rgba(238,90,90,0);background:transparent}}
+.leg.is-late{border-color:var(--late);animation:lateTint 1.6s ease-in-out infinite}
+.leg.is-late .n{color:var(--late);animation:lateBlink 1.6s ease-in-out infinite}
+.leg.is-late .l{color:var(--late)}
+.leg.is-late .l::before{animation:lateDot 1.6s ease-out infinite}
+.badge.b-late{font-weight:700;animation:lateBadge 1.6s ease-out infinite}
+tr.row-late td{background:rgba(238,90,90,.09)}
+.late-t{color:var(--late);font-weight:700}
+@media (prefers-reduced-motion:reduce){.leg.is-late,.leg.is-late .n,.leg.is-late .l::before,.badge.b-late{animation:none}}
+
+[hidden]{display:none!important}
+@media(max-width:600px){.top{padding:12px;gap:10px}.tools{width:100%;gap:6px}.tools button{flex:1 1 42%}.fld{flex:1 1 45%;flex-wrap:wrap}main{padding:10px;gap:12px}.hero{padding:12px;gap:12px}.panel{padding:10px}.banner{margin:10px;flex-wrap:wrap}.filters>*{min-width:0!important;max-width:100%;flex:1 1 44%}.filters input{flex-basis:100%}.legend{gap:4px}.leg{padding:6px}.total b{font-size:42px}.scroll{max-width:100%}body{overflow-x:hidden}button,select,input{min-height:40px}}
